@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Different Instances, Different Supervision: Instance-Adaptive Point-Supervised Oriented Object Detection.">
+  <meta name="keywords" content="Oriented Object Detection, Point Supervision, Weakly Supervised Learning, Remote Sensing">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2f66b3">
+  <title>Different Instances, Different Supervision: Instance-Adaptive Point-Supervised Oriented Object Detection</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Different Instances, Different Supervision: Instance-Adaptive Point-Supervised Oriented Object Detection">
+  <meta property="og:description" content="Official project page for InstaPoint, an instance-adaptive supervision assignment framework for point-supervised oriented object detection.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/bulma.min.css">
+  <link rel="stylesheet" href="./assets/css/index.css">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/logo/mark.svg">
+
+  <script defer src="./assets/js/assign-scenes.js"></script>
+  <script defer src="./assets/js/index.js"></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Different Instances, Different Supervision: <span class="instapoint-highlight">Insta</span>nce-Adaptive <span class="instapoint-highlight">Point</span>-Supervised Oriented Object Detection</h1>
+          <div class="publication-authors publication-meta">
+            <!-- TODO before release: <span class="publication-venue-name">VENUE</span> YEAR -->
+            <span class="author-block publication-venue">Under review</span>
+          </div>
+
+          <!-- TODO before release: replace the anonymous placeholder below with the author list,
+               author notes, and affiliation (see index.html of GradOrient_site for the markup),
+               and fill in the BibTeX entry at the bottom. -->
+          <div class="publication-authors publication-author-list">
+            <span class="author-block">Anonymous authors</span>
+          </div>
+
+          <div class="publication-authors publication-affiliation">
+            <span class="author-block">Paper under double-blind review</span>
+          </div>
+
+          <!-- TODO before release: add the Paper and Code buttons.
+          <div class="publication-resources">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="PAPER_URL" target="_blank" rel="noopener noreferrer"
+                   class="external-link button is-normal is-rounded is-dark">Paper</a>
+              </span>
+              <span class="link-block">
+                <a href="CODE_URL" target="_blank" rel="noopener noreferrer"
+                   class="external-link button is-normal is-rounded is-dark">Code</a>
+              </span>
+            </div>
+          </div>
+          -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section teaser-carousel-section" aria-label="Point2RBox-v3 and InstaPoint supervision assignment comparison">
+  <div class="container is-max-desktop">
+    <div class="teaser-carousel" data-teaser-carousel role="region" aria-roledescription="carousel"
+         aria-label="Point2RBox-v3 and InstaPoint supervision assignment comparison slider">
+      <div class="teaser-slides">
+        <figure class="teaser-slide is-active" data-teaser-slide aria-hidden="false">
+          <div class="image-compare" data-image-compare>
+            <img class="compare-image compare-after" src="./assets/img/teaser_instapoint.jpg" width="800" height="800" alt="Instance-wise supervision assignment by InstaPoint (IDC + ISA)">
+            <img class="compare-image compare-before" src="./assets/img/teaser_baseline.jpg" width="800" height="800" alt="Patch-wise supervision assignment by Point2RBox-v3" data-compare-before>
+            <span class="compare-label compare-label-before">Point2RBox-v3</span>
+            <span class="compare-label compare-label-after">InstaPoint</span>
+            <span class="compare-divider" data-compare-divider aria-hidden="true"></span>
+            <input class="compare-range" data-compare-range type="range" min="0" max="100" value="50"
+                   aria-label="Compare supervision assignment of Point2RBox-v3 and InstaPoint">
+            <div class="teaser-missing">Add teaser_baseline.jpg and teaser_instapoint.jpg</div>
+          </div>
+        </figure>
+      </div>
+    </div>
+    <p class="teaser-caption">
+      Drag to compare supervision assignment. Point2RBox-v3 uses a shared patch-wise supervision source,
+      while InstaPoint assigns
+      <span class="mask-legend mask-legend-sam">SAM</span> or
+      <span class="mask-legend mask-legend-watershed">watershed</span>
+      supervision to each instance. Yellow boxes denote the RBoxes and white dots denote point annotations.
+    </p>
+  </div>
+</section>
+
+<section class="section abstract-section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+Point annotations reduce labeling costs for oriented object detection but provide neither object scale nor orientation. Complementary mask-based supervision sources provide extent cues, yet their relative reliability varies with the local spatial configuration of each instance. A patch-wise source choice can therefore be unsuitable for individual instances when isolated and densely clustered objects coexist in remote-sensing imagery. We find that local spatial configuration provides an effective cue for instance-level supervision selection, yet spatial cues alone cannot fully determine which source is most suitable for each instance. Based on this observation, we propose <strong>InstaPoint</strong>, an instance-adaptive framework that combines spatially guided initialization with prediction-guided supervision assignment. <strong>Instance Density Calibration (IDC)</strong> provides prediction-independent instance-specific initial assignments, while <strong>Instance-wise Supervision Assignment (ISA)</strong> subsequently selects, for each instance, the candidate supervision most consistent with the detector's current prediction and retains the selected source for the remainder of training. ISA revises the initial supervision source for 47.62% of instances on DIOR-R and 42.99% on DOTA-v1.0, indicating substantial instance-wise reassignment beyond the spatial initialization. InstaPoint changes how extent supervision is assigned while retaining the baseline detector architecture and other training objectives. Under the end-to-end and two-stage pseudo-labeling protocols, InstaPoint achieves 42.49/47.10 AP<sub>50</sub> on DIOR-R and 62.53/67.74 AP<sub>50</sub> on DOTA-v1.0, surpassing the strongest point-supervised baseline by 0.79/0.50 points on DIOR-R and 2.92/1.65 points on DOTA-v1.0.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+<section class="section results-section" aria-labelledby="analysis-title">
+  <div class="container is-widescreen">
+    <h2 id="analysis-title" class="title is-3 has-text-centered">Why Instance-Wise Assignment?</h2>
+    <div class="content has-text-justified section-lead">
+      <p>
+        SAM and watershed masks are complementary. Watershed exploits spatial relationships among annotated
+        points and becomes less reliable for isolated objects, whereas SAM provides informative masks for
+        isolated objects but may merge adjacent instances in densely populated regions. Remote-sensing images
+        often contain dense clusters and isolated objects within the same scene, so a patch-wise source choice
+        cannot capture this instance-wise variation. On DOTA-v1.0, 88.0% of instances with
+        <em>s<sub>i</sub></em> &gt; 1 are located in split patches containing more than four objects and
+        therefore receive watershed supervision under the patch-wise rule despite being locally isolated.
+      </p>
+    </div>
+    <div class="assign" data-assign hidden>
+      <p class="assign-lead">See it on real scenes: switch how the sources are assigned, or click an object to flip its own.</p>
+      <div class="assign-body">
+        <div class="assign-scenes" data-assign-scenes role="group" aria-label="Scene"></div>
+        <div class="assign-view">
+          <div class="assign-frame">
+            <img class="assign-photo" data-assign-photo width="800" height="800" alt="" decoding="async">
+            <svg class="assign-stage" data-assign-stage viewBox="0 0 800 800" tabindex="0" role="group"
+                 aria-label="An aerial scene with the supervision mask of every annotated object. Arrow keys move between objects; Enter switches the source of the selected one."></svg>
+          </div>
+          <p class="assign-key">
+            <span class="mask-legend mask-legend-sam">SAM</span>
+            <span class="mask-legend mask-legend-watershed">watershed</span>
+            <span class="assign-key-point">point annotation</span>
+            <span class="assign-key-gt">GT RBox of the picked object</span>
+          </p>
+        </div>
+        <div class="assign-modes">
+          <p class="assign-group"><b>Patch-wise</b><span>one source for the whole patch</span><em>mean IoU</em></p>
+          <button type="button" class="assign-mode" data-assign-mode="watershed">
+            <span class="assign-mode-name">Watershed for all<small>Point2RBox-v3</small></span>
+            <span class="assign-bar"><i></i></span><span class="assign-value"></span>
+          </button>
+          <button type="button" class="assign-mode" data-assign-mode="sam">
+            <span class="assign-mode-name">SAM for all</span>
+            <span class="assign-bar"><i></i></span><span class="assign-value"></span>
+          </button>
+          <p class="assign-group"><b>Instance-wise</b><span>a source for each object</span></p>
+          <button type="button" class="assign-mode" data-assign-mode="idc">
+            <span class="assign-mode-name">IDC<small>from point spacing alone</small></span>
+            <span class="assign-bar"><i></i></span><span class="assign-value"></span>
+          </button>
+          <button type="button" class="assign-mode" data-assign-mode="isa">
+            <span class="assign-mode-name">IDC + ISA<small>InstaPoint</small></span>
+            <span class="assign-bar"><i></i></span><span class="assign-value"></span>
+          </button>
+          <div class="assign-mode assign-mode--own" data-assign-own>
+            <span class="assign-mode-name">Your picks<small>click objects in the image</small></span>
+            <span class="assign-bar"><i></i></span><span class="assign-value"></span>
+          </div>
+        </div>
+        <div class="assign-detail" data-assign-detail aria-live="polite"></div>
+      </div>
+      <p class="result-caption">
+        Two DIOR-R scenes, chosen as examples. Each object is drawn with the mask of its assigned source and the
+        RBox built from that mask: centered at the annotated point, oriented by the GT angle, with width and height
+        taken from the mask. IoU is measured between this box and the GT RBox, as in the figure below; the GT angle
+        is used only for this analysis, not for training supervision. Each scene holds more than four objects, so
+        the patch-wise rule of Point2RBox-v3 gives all of them watershed. IDC assigns SAM when
+        <em>s<sub>i</sub></em> &gt; 1, and IDC + ISA shows the assignment fixed by ISA in the reported DIOR-R
+        end-to-end run.
+      </p>
+    </div>
+    <figure class="qualitative-figure">
+      <a class="figure-zoom" data-figure-zoom href="./assets/fig/analysis.png" aria-label="Enlarge: Comparison of supervision assignment strategies on DIOR-R and DOTA-v1.0"><img src="./assets/fig/analysis.png" width="2376" height="891" alt="Comparison of supervision assignment strategies on DIOR-R and DOTA-v1.0" loading="lazy" decoding="async"></a>
+      <figcaption class="result-caption">
+        Comparison of supervision assignment strategies on DIOR-R and DOTA-v1.0. We report the mean IoU between
+        the GT RBox and the RBox constructed from the selected SAM mask or watershed region, centered at the
+        annotated point and oriented by the GT angle. Instances are binned by the normalized same-class
+        nearest-neighbor distance <em>s<sub>i</sub></em>; the dashed line denotes the IDC boundary at
+        <em>s<sub>i</sub></em> = 1. CS denotes the Class-Specific Watershed.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section pipeline-section" aria-labelledby="pipeline-title">
+  <div class="container is-widescreen">
+    <h2 id="pipeline-title" class="title is-3 has-text-centered">Overview for InstaPoint</h2>
+    <div class="pipeline-figure">
+      <a class="figure-zoom" data-figure-zoom href="./assets/fig/overview.png" aria-label="Enlarge: Overview of InstaPoint"><img src="./assets/fig/overview.png" width="2376" height="1123" alt="Overview of InstaPoint" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="content has-text-justified pipeline-description">
+      <p>
+        Overview of InstaPoint. Instance Density Calibration (IDC) initializes instance-wise assignments to
+        SAM or watershed supervision using class-calibrated point spacing, without relying on detector
+        predictions. After <em>T</em> warm-up epochs, Instance-wise Supervision Assignment (ISA) makes a
+        one-time selection of the source with the lower GWD-based size loss relative to the detector's
+        current prediction, and the selected source is retained for the remainder of training.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section results-section" aria-labelledby="quantitative-results-title">
+  <div class="container is-widescreen">
+    <h2 id="quantitative-results-title" class="title is-3 has-text-centered">Quantitative Results</h2>
+    <div class="quantitative-grid">
+      <figure>
+        <div class="table-scroll table-lead" tabindex="0" role="region" aria-label="Table 3">
+          <a class="figure-zoom" data-figure-zoom href="./assets/fig/table_benchmarks.png" aria-label="Enlarge: Table 3. AP50 on DOTA-v1.0/2.0, DIOR-R, STAR, and RSAR"><img src="./assets/fig/table_benchmarks.png" width="2400" height="1386" alt="Table 3. AP50 on DOTA-v1.0/2.0, DIOR-R, STAR, and RSAR" loading="lazy" decoding="async"></a>
+        </div>
+        <figcaption class="result-caption">
+          <span class="caption-label">Table 3.</span> AP<sub>50</sub> on DOTA-v1.0/2.0, DIOR-R, STAR, and RSAR.
+          S<sub>R</sub>, S<sub>H</sub>, and S<sub>P</sub> denote RBox-, HBox-, and point-supervised settings,
+          respectively; ✓/× denote end-to-end/two-stage protocols. Existing results are taken from
+          Point2RBox-v3, except that the Point2RBox-v3 results on DIOR-R follow the official checkpoint/log
+          results reported in Table 2.
+        </figcaption>
+      </figure>
+      <details class="more-results">
+        <summary>Additional results</summary>
+        <div class="quantitative-grid">
+          <figure>
+            <div class="table-scroll" style="--table-scale: 0.97" tabindex="0" role="region" aria-label="Table 1">
+              <a class="figure-zoom" data-figure-zoom href="./assets/fig/table_dota.png" aria-label="Enlarge: Table 1. Per-category AP50 results on DOTA-v1.0"><img src="./assets/fig/table_dota.png" width="2400" height="1332" alt="Table 1. Per-category AP50 results on DOTA-v1.0" loading="lazy" decoding="async"></a>
+            </div>
+            <figcaption class="result-caption">
+              <span class="caption-label">Table 1.</span> Per-category AP<sub>50</sub> results on DOTA-v1.0.
+              S<sub>R</sub>, S<sub>H</sub>, and S<sub>P</sub> denote RBox-, HBox-, and point-supervised settings,
+              respectively; ✓/× denote end-to-end/two-stage protocols. P2RBox, PMS-SAM-RSD, and Point2RBox-v3 use
+              a pre-trained SAM model, while Point2RBox+SK uses one-shot class sketches. BoxInst-RBox and
+              Point2Mask-RBox obtain RBoxes by minimum-area rectangle fitting. Existing results are taken from
+              Point2RBox-v3, except Point2RBox-v3+CS<sup>†</sup>, which is our reproduction with Class-Specific
+              Watershed.
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Table 2">
+              <a class="figure-zoom" data-figure-zoom href="./assets/fig/table_dior.png" aria-label="Enlarge: Table 2. Per-category AP50 results on DIOR-R"><img src="./assets/fig/table_dior.png" width="2400" height="1038" alt="Table 2. Per-category AP50 results on DIOR-R" loading="lazy" decoding="async"></a>
+            </div>
+            <figcaption class="result-caption">
+              <span class="caption-label">Table 2.</span> Per-category AP<sub>50</sub> results on DIOR-R.
+              S<sub>R</sub>, S<sub>H</sub>, and S<sub>P</sub> denote RBox-, HBox-, and point-supervised settings,
+              respectively; ✓/× denote end-to-end/two-stage protocols. Point2RBox-v3 and InstaPoint use
+              pre-trained SAM, while Point2RBox+SK uses one-shot class sketches. * denotes official
+              checkpoint/log results; † denotes our reproduction of Point2RBox-v3 with both the original
+              PGDM-Loss and Class-Specific Watershed, where PGDM routes patches with <em>J</em> ≤ 4 to SAM, and
+              <em>J</em> denotes the number of instances within a patch. – indicates unavailable class-wise results.
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="table-scroll" style="--table-scale: 0.75" tabindex="0" role="region" aria-label="Table 4">
+              <a class="figure-zoom" data-figure-zoom href="./assets/fig/table_ablation.png" aria-label="Enlarge: Table 4. Ablation studies of InstaPoint on DIOR-R and DOTA-v1.0"><img src="./assets/fig/table_ablation.png" width="2399" height="567" alt="Table 4. Ablation studies of InstaPoint on DIOR-R and DOTA-v1.0" loading="lazy" decoding="async"></a>
+            </div>
+            <figcaption class="result-caption">
+              <span class="caption-label">Table 4.</span> Ablation studies of InstaPoint on DIOR-R and DOTA-v1.0.
+              (a) Module ablation; (b) assignment threshold <em>ρ</em>; and (c) IDC warm-up duration <em>T</em>.
+            </figcaption>
+          </figure>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section results-section" aria-labelledby="qualitative-results-title">
+  <div class="container is-widescreen">
+    <h2 id="qualitative-results-title" class="title is-3 has-text-centered">Qualitative Results</h2>
+    <figure class="qualitative-figure">
+      <a class="figure-zoom" data-figure-zoom href="./assets/fig/qualitative.jpg" aria-label="Enlarge: Visual comparison on DIOR-R and DOTA-v1.0"><img src="./assets/fig/qualitative.jpg" width="1980" height="943" alt="Visual comparison on DIOR-R and DOTA-v1.0" loading="lazy" decoding="async"></a>
+      <figcaption class="result-caption">
+        Visual comparison on DIOR-R and DOTA-v1.0. For point-supervised methods, results are obtained from
+        the second-stage FCOS detector trained with pseudo RBoxes.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="citation-heading"><h2 class="title">BibTeX</h2><button type="button" class="utility-button" data-copy-bibtex hidden>Copy BibTeX</button></div>
+    <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+    <!-- TODO before release: use @inproceedings with the citation key, authors, booktitle, year and url. -->
+    <pre><code>@misc{instapoint,
+  title = {Different Instances, Different Supervision: Instance-Adaptive Point-Supervised Oriented Object Detection},
+  author = {Anonymous},
+  note = {Under review}
+}</code></pre>
+  </div>
+</section>
+
+
+<dialog class="figure-dialog" aria-labelledby="figure-dialog-title">
+  <header class="figure-dialog-header">
+    <h2 id="figure-dialog-title">Figure preview</h2>
+    <div class="figure-dialog-actions">
+      <button type="button" class="utility-button" data-figure-size aria-pressed="false">Original size</button>
+      <button type="button" class="utility-button" data-figure-close autofocus>Close</button>
+    </div>
+  </header>
+  <div class="figure-dialog-view"><img alt=""></div>
+</dialog>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            We thank the authors of <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">nerfies/nerfies.github.io</a>
+            for kindly open-sourcing the template used for this website.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
