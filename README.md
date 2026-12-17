@@ -2,21 +2,16 @@
 
 Project page for *Different Instances, Different Supervision: Instance-Adaptive Point-Supervised Oriented Object Detection*, accepted at **ICLR 2027**.
 
-Plain static HTML/CSS/JS with no build step.
+[Project page](https://knuair.github.io/InstaPoint_site/) · [Paper (PDF)](https://openreview.net/pdf?id=AUmtOiMvCa)
 
-## Private preview
+## Publishing and local preview
 
-The repository is private and GitHub Pages is off. Run this command from the repository root to preview the page locally.
+GitHub Pages publishes the static site from the root of `main`. No build step is required.
+To preview the site locally, run the following command from the repository root and open [localhost:4178](http://localhost:4178/).
 
 ```sh
-python3 -m http.server 4178
+python3 -m http.server 4178 --bind 127.0.0.1
 ```
-
-Before publishing, update the following items in `index.html`.
-
-- Keep the Code button disabled until the repository is public, then link it to GitHub.
-- Add the paper URL to the BibTeX entry.
-- Remove `<meta name="robots" content="noindex">` and add the canonical address and the `og:url` / `og:image` tags once the page has a public address.
 
 ## Layout
 
