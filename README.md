@@ -14,9 +14,8 @@ python3 -m http.server 4178
 
 Before publishing, update the following items in `index.html`.
 
-- Add the author list, notes and affiliations.
 - Keep the Code button disabled until the repository is public, then link it to GitHub.
-- Replace the anonymous author in the BibTeX entry and add the paper URL.
+- Add the paper URL to the BibTeX entry.
 - Remove `<meta name="robots" content="noindex">` and add the canonical address and the `og:url` / `og:image` tags once the page has a public address.
 
 ## Layout

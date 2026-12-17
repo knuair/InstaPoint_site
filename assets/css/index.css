@@ -102,9 +102,13 @@ a:hover {
 }
 
 .publication-affiliation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1rem 1.25rem;
   margin-top: 0.6rem;
   color: var(--page-muted);
-  font-size: 1rem;
+  font-size: clamp(0.8125rem, 4vw, 1rem);
 }
 
 .publication-resources {
@@ -623,7 +627,12 @@ body.figure-viewer-open { overflow: hidden; }
     grid-template-columns: repeat(2, max-content);
     justify-content: center;
     gap: 0.1rem 0.65rem;
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 5vw, 1.2rem);
+  }
+
+  .publication-affiliation {
+    margin-inline: -0.75rem;
+    text-wrap: balance;
   }
 
   .hero .publication-title {
