@@ -2,7 +2,7 @@
 
 Project page for *Different Instances, Different Supervision: Instance-Adaptive Point-Supervised Oriented Object Detection*, accepted at **ICLR 2027**.
 
-[Project page](https://knuair.github.io/InstaPoint_site/) · [Paper (PDF)](https://openreview.net/pdf?id=AUmtOiMvCa)
+[Project page](https://knuair.github.io/InstaPoint_site/)
 
 ## Publishing and local preview
 
