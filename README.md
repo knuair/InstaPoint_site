@@ -21,7 +21,7 @@ Before publishing, update the following items in `index.html`.
 ## Layout
 
 - `index.html`: the page.
-- `assets/css`, `assets/js`: styles and scripts. `assets/js/assign-scenes.js` holds the data of the "Why Instance-Wise Assignment?" demo (objects, masks and boxes of the two scenes); it is generated, so do not edit it by hand.
+- `assets/css`, `assets/js`: styles and scripts.
 - `assets/fig`: figures and tables from the paper.
-- `assets/img`: images for the interactive parts: the two sides of the teaser slider, and the demo scenes in `scenes/`.
+- `assets/img`: images for the teaser comparison slider.
 - `assets/logo`: favicon and GitHub mark from [Octicons](https://github.com/primer/octicons).

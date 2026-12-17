@@ -22,7 +22,6 @@
   <link rel="stylesheet" href="./assets/css/index.css">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/logo/mark.svg">
 
-  <script defer src="./assets/js/assign-scenes.js"></script>
   <script defer src="./assets/js/index.js"></script>
 </head>
 <body>
@@ -134,59 +133,6 @@ Point annotations reduce labeling costs for oriented object detection but provid
         cannot capture this instance-wise variation. On DOTA-v1.0, 88.0% of instances with
         <em>s<sub>i</sub></em> &gt; 1 are located in split patches containing more than four objects and
         therefore receive watershed supervision under the patch-wise rule despite being locally isolated.
-      </p>
-    </div>
-    <div class="assign" data-assign hidden>
-      <p class="assign-lead">See it on real scenes: switch how the sources are assigned, or click an object to flip its own.</p>
-      <div class="assign-body">
-        <div class="assign-scenes" data-assign-scenes role="group" aria-label="Scene"></div>
-        <div class="assign-view">
-          <div class="assign-frame">
-            <img class="assign-photo" data-assign-photo width="800" height="800" alt="" decoding="async">
-            <svg class="assign-stage" data-assign-stage viewBox="0 0 800 800" tabindex="0" role="group"
-                 aria-label="An aerial scene with the supervision mask of every annotated object. Arrow keys move between objects; Enter switches the source of the selected one."></svg>
-          </div>
-          <p class="assign-key">
-            <span class="mask-legend mask-legend-sam">SAM</span>
-            <span class="mask-legend mask-legend-watershed">watershed</span>
-            <span class="assign-key-point">point annotation</span>
-            <span class="assign-key-gt">GT RBox of the picked object</span>
-          </p>
-        </div>
-        <div class="assign-modes">
-          <p class="assign-group"><b>Patch-wise</b><span>one source for the whole patch</span><em>mean IoU</em></p>
-          <button type="button" class="assign-mode" data-assign-mode="watershed">
-            <span class="assign-mode-name">Watershed for all<small>Point2RBox-v3</small></span>
-            <span class="assign-bar"><i></i></span><span class="assign-value"></span>
-          </button>
-          <button type="button" class="assign-mode" data-assign-mode="sam">
-            <span class="assign-mode-name">SAM for all</span>
-            <span class="assign-bar"><i></i></span><span class="assign-value"></span>
-          </button>
-          <p class="assign-group"><b>Instance-wise</b><span>a source for each object</span></p>
-          <button type="button" class="assign-mode" data-assign-mode="idc">
-            <span class="assign-mode-name">IDC<small>from point spacing alone</small></span>
-            <span class="assign-bar"><i></i></span><span class="assign-value"></span>
-          </button>
-          <button type="button" class="assign-mode" data-assign-mode="isa">
-            <span class="assign-mode-name">IDC + ISA<small>InstaPoint</small></span>
-            <span class="assign-bar"><i></i></span><span class="assign-value"></span>
-          </button>
-          <div class="assign-mode assign-mode--own" data-assign-own>
-            <span class="assign-mode-name">Your picks<small>click objects in the image</small></span>
-            <span class="assign-bar"><i></i></span><span class="assign-value"></span>
-          </div>
-        </div>
-        <div class="assign-detail" data-assign-detail aria-live="polite"></div>
-      </div>
-      <p class="result-caption">
-        Two DIOR-R scenes, chosen as examples. Each object is drawn with the mask of its assigned source and the
-        RBox built from that mask: centered at the annotated point, oriented by the GT angle, with width and height
-        taken from the mask. IoU is measured between this box and the GT RBox, as in the figure below; the GT angle
-        is used only for this analysis, not for training supervision. Each scene holds more than four objects, so
-        the patch-wise rule of Point2RBox-v3 gives all of them watershed. IDC assigns SAM when
-        <em>s<sub>i</sub></em> &gt; 1, and IDC + ISA shows the assignment fixed by ISA in the reported DIOR-R
-        end-to-end run.
       </p>
     </div>
     <figure class="qualitative-figure">
