@@ -15,7 +15,7 @@ python3 -m http.server 4178
 Before publishing, update the following items in `index.html`.
 
 - Add the author list, notes and affiliations.
-- Add the Paper and Code buttons.
+- Keep the Code button disabled until the repository is public, then link it to GitHub.
 - Replace the anonymous author in the BibTeX entry and add the paper URL.
 - Remove `<meta name="robots" content="noindex">` and add the canonical address and the `og:url` / `og:image` tags once the page has a public address.
 
@@ -25,4 +25,4 @@ Before publishing, update the following items in `index.html`.
 - `assets/css`, `assets/js`: styles and scripts. `assets/js/assign-scenes.js` holds the data of the "Why Instance-Wise Assignment?" demo (objects, masks and boxes of the two scenes); it is generated, so do not edit it by hand.
 - `assets/fig`: figures and tables from the paper.
 - `assets/img`: images for the interactive parts: the two sides of the teaser slider, and the demo scenes in `scenes/`.
-- `assets/logo`: favicon.
+- `assets/logo`: favicon and GitHub mark from [Octicons](https://github.com/primer/octicons).
